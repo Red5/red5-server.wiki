@@ -1,4 +1,3 @@
-
 ### Adding ports
 To add more listening ports to your server, open the conf/jee-container.xml file and locate the _tomcat.server_ bean and its _connectors_ property. By default it will look like this:
 <pre>
@@ -39,3 +38,19 @@ Add two more ports (80 and 8080):
 ### Additional Information
 How to add RTMPT easily to your Red5 application: 
 http://gregoire.org/2009/01/28/rtmpt-and-red5/
+
+### Offsite Port Tester
+http://fmsguru.com/freeapps/connectiontester.cfm
+
+This is a successful test with RTMP on 1935 and RTMPT on 80:
+
+<pre>
+RMTP Default Success 35.2s 
+RMTP Port 1935 Success 35.2s 
+RMTP Port 80 Failed 35.1s 
+RMTP Port 443 Failed 35.1s 
+RMTPT (Tunneling) Default Success 36s 
+RMTPT (Tunneling) Port 80 Success 36s 
+RMTPT (Tunneling) Port 443 Failed 35.3s 
+RMTPT (Tunneling) Port 1935 Failed 45.3s
+</pre>
