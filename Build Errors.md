@@ -6,3 +6,44 @@ If you get this error:
 Pull the dependencies and run it again
 
 `mvn dependency:copy-dependencies`
+
+## Missing or cannot locate libraries
+
+If get a message about groboutils or jaudiotagger missing, add the java.net and osgeo.org repositories to your Maven settings.xml. Here is what a minimal settings file looks like with the repositories added:
+
+```
+<settings>
+    <profiles>
+        <profile>
+            <id>default</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <repositories>
+                <repository>
+                    <id>maven2-repository.dev.java.net</id>
+                    <url>http://download.java.net/maven/2</url>
+                    <releases>
+                        <enabled>true</enabled>
+                    </releases>
+                    <snapshots>
+                        <enabled>true</enabled>
+                    </snapshots>
+                </repository>
+                <repository>
+                    <id>osgeo</id>
+                    <url>http://download.osgeo.org/webdav/geotools</url>
+                    <releases>
+                        <enabled>true</enabled>
+                    </releases>
+                    <snapshots>
+                        <enabled>true</enabled>
+                    </snapshots>
+                </repository>
+            </repositories>
+        </profile>
+    </profiles>
+</settings>
+```
+
+[Maven settings file reference](http://maven.apache.org/settings.html)
