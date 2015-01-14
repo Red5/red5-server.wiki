@@ -15,3 +15,13 @@ java.lang.StringIndexOutOfBoundsException: String index out of range: -1
 Bootstrap exit
 ```
 Replace your red5-service.jar with the latest build matching your red5-server.jar version.
+
+## UnknownHostException
+This may appear in your log if EhCache cannot determine that your server is "localhost" based on its query of the operating system. This happens on linux sometimes and looks like this:
+```
+2015-01-14 15:22:06,652 [main] ERROR net.sf.ehcache.Cache - Unable to set localhost. This prevents creation of a GUID. Cause was: myred5-testbox: myred5-testbox
+```
+To resolve this, edit your _/etc/hosts_ and add this entry:
+```
+127.0.0.1 myred5-testbox localhost
+```
