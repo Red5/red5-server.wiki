@@ -1,3 +1,8 @@
+## Invocation failed
+You may see this error if a library or class are compiled with JDK8 and you are running an older JDK, such as 7 or 6.
+```
+Invocation of init method failed; nested exception is java.lang.NoSuchMethodError: org.red5.server.scope.Scope$ConcurrentScopeSet.keySet()Ljava/util/concurrent/ConcurrentHashMap$KeySetView
+```
 
 ## Red5 won't start
 If you get this error message when attempting to start Red5:
