@@ -11,9 +11,13 @@ At this point, as far as I can tell "self-signed" certificates do not work at al
 
 The first step is to ensure you have all the ciphers and protocols needed to support secure connections. This entails downloading the JCE unlimited jurisdiction policy files for your JDK version.
 
-JDK8
+[JDK8](http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html) | 
+[JDK7](http://www.oracle.com/technetwork/java/javase/downloads/jce-7-download-432124.html)
 
-JDK7
+To install the JCE policy files:
+ 1. Unzip the downloaded zip
+ 2. Copy local_policy.jar and US_export_policy.jar to the $JAVA_HOME/jre/lib/security (Note: these jars will be already there so you have to overwrite them)
+ 3. Restart your application
 
 ## Configuration
 
