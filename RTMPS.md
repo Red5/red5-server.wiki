@@ -157,3 +157,4 @@ For additional debugging information, you may also change the security parameter
  * [How to analyze Java SSL errors](http://www.smartjava.org/content/how-analyze-java-ssl-errors)
  * [RTMP on Wikipedia](https://en.wikipedia.org/wiki/Real_Time_Messaging_Protocol)
  * [OpenMeetings RTMPS](https://code.google.com/p/openmeetings/wiki/RTMPSandHTTPS)
+ * [Tunneling with RTMP encapsulated in HTTP (RTMPT) should be avoided as it causes latency](https://blogs.adobe.com/connectsupport/tunneling-with-rtmp-encapsulated-in-http-rtmpt-should-be-avoided-as-it-causes-latency/)
