@@ -1,6 +1,7 @@
 **JDK version:** JDK 7
 
 **Update version**
+
 Project poms:
 ```bash
 mvn versions:set -DnewVersion=$VERSION
