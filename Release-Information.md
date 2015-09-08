@@ -1,11 +1,16 @@
 **JDK version:** JDK 7
 
 **Update version**
+Project poms:
 ```bash
 mvn versions:set -DnewVersion=$VERSION
 ```
+Red5 class:
+ 1. Go to red5-server-common repo
+ 1. Open Red5.java and update the version data
+ 1. Save, commit, push
 
-**Build order:**
+**Build order**
 
  1. red5-io
  2. red5-server-common
@@ -13,7 +18,7 @@ mvn versions:set -DnewVersion=$VERSION
  4. red5-service
  5. red5-server
 
-**Maven command:**
+**Maven command**
 ```bash
 MVN_OPTS="-Dproject.version=$VERSION -Dred5-server.version=$VERSION -Dmaven.test.skip=true -Dmaven.compiler.fork=true -Dmaven.compiler.executable=/usr/lib/jvm/java-7-openjdk-amd64/bin/javac"
 export MVN_OPTS
