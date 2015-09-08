@@ -1,0 +1,21 @@
+**JDK version:** JDK 7
+
+**Update version**
+```bash
+mvn versions:set -DnewVersion=$VERSION
+```
+
+**Build order:**
+
+ 1. red5-io
+ 2. red5-server-common
+ 3. red5-client
+ 4. red5-service
+ 5. red5-server
+
+**Maven command:**
+```bash
+MVN_OPTS="-Dproject.version=$VERSION -Dred5-server.version=$VERSION -Dmaven.test.skip=true -Dmaven.compiler.fork=true -Dmaven.compiler.executable=/usr/lib/jvm/java-7-openjdk-amd64/bin/javac"
+export MVN_OPTS
+mvn $MVN_OPTS clean deploy -P release >deploy.log 2>&1
+```
