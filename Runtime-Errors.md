@@ -30,3 +30,50 @@ To resolve this, edit your _/etc/hosts_ and add this entry:
 ```
 127.0.0.1 myred5-testbox localhost
 ```
+
+## Failed to instantiate ch.qos.logback.classic.LoggerContext
+
+This issue doesn't stop your server from working, but it is an annoyance and may prevent the app in-question from working properly. 
+```
+Failed to instantiate [ch.qos.logback.classic.LoggerContext]
+Reported exception:
+java.lang.NoSuchMethodException: org.red5.logging.LoggingContextSelector.<init>(ch.qos.logback.classic.LoggerContext)
+       at java.lang.Class.getConstructor0(Class.java:3082)
+       at java.lang.Class.getConstructor(Class.java:1825)
+       at ch.qos.logback.classic.util.ContextSelectorStaticBinder.dynamicalContextSelector(ContextSelectorStaticBinder.java:98)
+       at ch.qos.logback.classic.util.ContextSelectorStaticBinder.init(ContextSelectorStaticBinder.java:72)
+       at org.slf4j.impl.StaticLoggerBinder.init(StaticLoggerBinder.java:93)
+       at org.slf4j.impl.StaticLoggerBinder.<clinit>(StaticLoggerBinder.java:55)
+       at org.slf4j.LoggerFactory.bind(LoggerFactory.java:128)
+       at org.slf4j.LoggerFactory.performInitialization(LoggerFactory.java:107)
+       at org.slf4j.LoggerFactory.getILoggerFactory(LoggerFactory.java:295)
+       at org.slf4j.LoggerFactory.getLogger(LoggerFactory.java:269)
+       at org.apache.commons.logging.impl.SLF4JLogFactory.getInstance(SLF4JLogFactory.java:156)
+       at org.apache.commons.logging.impl.SLF4JLogFactory.getInstance(SLF4JLogFactory.java:132)
+       at org.apache.commons.logging.LogFactory.getLog(LogFactory.java:655)
+       at org.springframework.web.context.ContextLoader.initWebApplicationContext(ContextLoader.java:282)
+       at org.springframework.web.context.ContextLoaderListener.contextInitialized(ContextLoaderListener.java:106)
+       at org.apache.catalina.core.StandardContext.listenerStart(StandardContext.java:4812)
+       at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:5255)
+       at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:147)
+       at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1408)
+       at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1398)
+       at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
+       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)
+       at java.lang.Thread.run(Thread.java:745)
+SLF4J: Actual binding is of type [ch.qos.logback.classic.util.ContextSelectorStaticBinder]
+```
+
+To fix, find the webapp which is trying to start via the SpringFramework context listener as shown below, that will be in your web.xml.
+
+```xml
+  <context-param>
+    <param-name>contextConfigLocation</param-name>
+    <param-value>classpath:spring/applicationContext.xml</param-value>
+  </context-param>
+
+  <listener>
+    <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+  </listener>
+```
