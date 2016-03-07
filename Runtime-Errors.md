@@ -65,7 +65,7 @@ java.lang.NoSuchMethodException: org.red5.logging.LoggingContextSelector.<init>(
 SLF4J: Actual binding is of type [ch.qos.logback.classic.util.ContextSelectorStaticBinder]
 ```
 
-To fix, find the webapp which is trying to start via the SpringFramework context listener as shown below, that will be in your web.xml.
+To fix, find the webapp which is trying to start via the SpringFramework context listener as shown below, that will be in your web.xml. Find these two nodes and remove them.
 
 ```xml
   <context-param>
