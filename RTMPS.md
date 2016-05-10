@@ -7,6 +7,8 @@ RTMPS is RTMP over an TLS/SSL connection. It is a means to use encryption to sec
 
 At this point, as far as I can tell "self-signed" certificates do not work at all. If anyone knows how to make this work with FlashPlayer, you should be added to the hall-of-fame.
 
+(Comment: To use self-signed certificates you have to accept the certificate on the client, inserting it into the Trusted Root Certification Authorities store.)
+
 ## Update Policy Files
 
 The first step is to ensure you have all the ciphers and protocols needed to support secure connections. This entails downloading the JCE unlimited jurisdiction policy files for your JDK version.
