@@ -77,3 +77,11 @@ To fix, find the webapp which is trying to start via the SpringFramework context
     <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
   </listener>
 ```
+
+### Error creating bean with name 'rtmpHandler'
+
+A property in the rtmpHandler bean no longer exists or is inaccessible.
+```
+[WARN] [main] org.springframework.context.support.FileSystemXmlApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'red5.core' defined in class path resource [red5.xml]: Invocation of init method failed; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'rtmpHandler' defined in class path resource [red5-core.xml]: Error setting property values; nested exception is org.springframework.beans.NotWritablePropertyException: Invalid property 'globalScopeConnectionAllowed' of bean class [org.red5.server.net.rtmp.RTMPHandler]: Bean property 'globalScopeConnectionAllowed' is not writable or has an invalid setter method. Does the parameter type of the setter match the return type of the getter?
+```
+To fix, remove or comment out the property in the xml file.
