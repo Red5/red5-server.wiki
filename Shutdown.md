@@ -1,0 +1,1 @@
+To increase or decrease the shutdown delay period on the server, modify the `shutdownDelay` value in the `red5.xml` file. [Source link](https://github.com/Red5/red5-server/blob/master/src/main/server/conf/red5.xml#L43)
