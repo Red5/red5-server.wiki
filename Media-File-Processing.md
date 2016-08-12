@@ -16,7 +16,7 @@ Add an property node for your [IPostProcessor](https://github.com/Red5/red5-io/b
     <property name="cache">
       <ref bean="object.cache"/>
     </property>
-    <property name="writerPostProcessors" value="org.red5.media.processor.GenericWriterPostProcessor" />
+    <property name="writerPostProcessor" value="org.red5.media.processor.GenericWriterPostProcessor" />
   </bean>
 ```
 The example class provided simply counts the tags in the file and prints the results to the log, here's example output
@@ -24,7 +24,7 @@ The example class provided simply counts the tags in the file and prints the res
 2016-08-11 15:23:23,603 [pool-9-thread-1] INFO  o.r.m.p.GenericWriterPostProcessor - Data type counts - audio: 342 video: 174 metadata: 1
 ```
 
-The ability to specify multiple processors is also available and each processor is executed in the order specified
+The ability to specify multiple processors is also available and each processor is executed in the order specified. __Note__ the property name difference when specifying mulitple processors: single - `writerPostProcessor` vs multiple - `writerPostProcessors`.
 ```xml
   <bean id="flv.impl" class="org.red5.io.flv.impl.FLV">
     <property name="cache">
