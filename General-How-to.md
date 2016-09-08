@@ -47,26 +47,27 @@ You'll see entries from the logger like this:
 
 These are the various ways to access the application adapter.
 
- 1. Via Spring [http://www.newviewnetworks.com/nvnhome/blog/client/uploads/Red5_Services.swf]
+ * Via Spring [http://www.newviewnetworks.com/nvnhome/blog/client/uploads/Red5_Services.swf]
 
- 2. Through an ApplicationContext
+ * Through an ApplicationContext
 ```java
 IContext context = scope.getContext(); 
 ApplicationContext appCtx = context.getApplicationContext(); 
 Application app = (Application) appCtx.getBean("web.handler");
 ```
 
- 3. In a Servlet or JSP
+ * In a Servlet or JSP
 ```java
 ApplicationContext appCtx = (ApplicationContext) getServletContext().getAttribute(WebApplicationContext.ROOT_WEB_APPLICATION_CONTEXT_ATTRIBUTE);
+Application app = (Application) appCtx.getBean("web.handler");
 ```
 
- 4. Using the ApplicationContextAware interface
+ * Using the ApplicationContextAware interface
 ```java
 this.application = (Application) appCtx.getBean("web.handler"); 
 ```
 
- 5. Via PHP running within Red5
+ * Via PHP running within Red5
 ```php
 <?
 import org.springframework.context.ApplicationContext;
