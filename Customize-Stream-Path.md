@@ -32,9 +32,9 @@ public class CustomFilenameGenerator implements IStreamFilenameGenerator {
     } else {  
       filename = playbackPath + name; 
     } 
-    if (extension =! null) {  
+    if (extension != null) {  
       // add the extension
-      filename = + extension; 
+      filename += extension; 
     }
     return filename;  
   } 
