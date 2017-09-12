@@ -57,3 +57,19 @@ Your red5 server config (in conf/jee-container.xml) should resemble this:
     </bean>
 ```
 _Don't forget to comment-out or remove the other, non-ssl "tomcat.server" bean_
+
+## Self-signed localhost for testing
+
+```sh
+keytool -genkey -keyalg RSA -alias tomcat -keystore keystore.jks -storepass password -validity 360 -keysize 2048
+```
+
+```sh
+keytool -export -alias tomcat -file tomcat.cer -keystore keystore.jks -storepass password -noprompt
+```
+
+```sh
+keytool -import -trustcacerts -alias tomcat -file tomcat.cer -keystore truststore.jks -storepass password -noprompt
+```
+
+_WORK-IN-PROGRESS_
