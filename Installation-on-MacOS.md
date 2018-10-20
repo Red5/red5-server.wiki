@@ -96,3 +96,4 @@ Comment JAVA_HOME in red5 file, because you already define in your .bash_profile
 # JAVA_HOME="/usr/lib/jvm/default-java"
 ```
 
+Please enjoy RED5.
