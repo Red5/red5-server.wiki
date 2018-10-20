@@ -90,6 +90,7 @@ Fix java home path in red5 file.
 vi red5
 ```
 
+Comment JAVA_HOME in red5 file, because you already define in your .bash_profile .
 ```sh
 # The path to the folder containing the java runtime
 # JAVA_HOME="/usr/lib/jvm/default-java"
