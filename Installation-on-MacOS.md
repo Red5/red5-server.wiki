@@ -100,4 +100,9 @@ Comment JAVA_HOME in red5 file, because you already define in your .bash_profile
 # JAVA_HOME="/usr/lib/jvm/default-java"
 ```
 
+## Check RED5-Server
+If you can read this page it means that the Red5 server installed at this site is working properly.
+
+http://localhost:5080/
+
 Please enjoy RED5.
