@@ -42,15 +42,19 @@ source .bash_profile
 ## Start the server
 
 ```sh
-cd /usr/share/red5
 ./red5.sh start
 ```
 
 ## Stop the server
 
 ```sh
-cd /usr/share/red5
-./red5.sh start
+./red5.sh stop
+```
+
+## Restart the server
+
+```sh
+./red5.sh restart
 ```
 
 ## Trouble shotting "/usr/bin/jsvc: No such file or directory"
