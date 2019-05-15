@@ -1,3 +1,30 @@
+## Red5 1.1.0 won't start 
+This may occur if mismatched Spring framework jars are present; for instance, having Spring 4.x in `lib` and Spring 5.x in `plugins`. Remove one of the Spring version sets and restart.
+```
+Root: J:\red5
+Deploy type: bootstrap
+[INFO] [main] org.red5.server.Launcher - Red5 Server 1.1.0 (https://github.com/Red5)
+Bootstrap exception: null
+java.lang.reflect.InvocationTargetException
+        at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+        at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+        at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+        at java.lang.reflect.Method.invoke(Method.java:498)
+        at org.red5.server.Bootstrap.bootStrap(Bootstrap.java:123)
+        at org.red5.server.Bootstrap.main(Bootstrap.java:51)
+Caused by: java.lang.NoSuchFieldError: logger
+        at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:212)
+        at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:318)
+        at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:204)
+        at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanFactoryPostProcessors(PostProcessorRegistrationDelegate.java:154)
+        at org.springframework.context.support.AbstractApplicationContext.invokeBeanFactoryPostProcessors(AbstractApplicationContext.java:705)
+        at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:531)
+        at org.red5.server.Launcher.launch(Launcher.java:73)
+        ... 6 more
+Bootstrap exit
+```
+
+
 ## Invocation failed
 You may see this error if a library or class are compiled with JDK8 and you are running an older JDK, such as 7 or 6.
 ```
