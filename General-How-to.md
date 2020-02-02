@@ -1,10 +1,10 @@
-#How to do some given task with Red5
+# How to do some given task with Red5
 
-#Introduction
+# Introduction
 
 Herein we cover how to do stuff with Red5.
 
-##Details
+## Details
 
 Video tutorials: 
 
@@ -18,7 +18,7 @@ Video tutorials:
 
 * [Recording](http://www.technogumbo.com/tutorials/Recording-Decent-Quality-Video-And-Audio-With-Flash-and-Red5/index.php)
  
-##Turning on the LogFilter in Mina
+## Turning on the LogFilter in Mina
 
 The logging filter gives more insight into what I/O operations are occurring within the Mina layer.
 
@@ -43,7 +43,7 @@ You'll see entries from the logger like this:
 2013-04-24 09:40:35,285 [NioProcessor-2] INFO  o.r.s.net.rtmp.RTMPMinaTransport - CREATED
 ```
 
-##Access the ApplicationAdapter
+## Access the ApplicationAdapter
 
 These are the various ways to access the application adapter.
 
