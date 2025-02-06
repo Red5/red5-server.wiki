@@ -2,6 +2,7 @@ What is RTMPS?
 
 RTMPS is RTMP over an TLS/SSL connection. It is a means to use encryption to secure your client / server connection. There are two types of RTMPS available, the first is tunneled (essentially RTMPT via HTTPS) and the second is native which doesn't involve RTMPT encoding nor HTTPS transport.
 
+Most current information as the rest below may be quite stale at this point: [RTMPS Server](https://github.com/Red5/red5-server/blob/master/RTMPS.md#server)
 
 ## Epic Fail
 
